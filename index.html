@@ -37,14 +37,11 @@ h1,h2,h3{font-family:'Sora',sans-serif;line-height:1.12;letter-spacing:-.02em}
 <!-- cena WebGL (Three.js) -->
 <canvas id="gl" aria-hidden="true"></canvas>
 <div class="bg-fx" aria-hidden="true"></div>
-<div class="scanlines" aria-hidden="true"></div>
 <style>
 #gl{position:fixed;inset:0;width:100%;height:100%;z-index:-3;display:block}
 .bg-fx{position:fixed;inset:0;z-index:-2;pointer-events:none;
   background:radial-gradient(ellipse 80% 60% at 50% 50%,transparent 35%,rgba(5,8,7,.78) 100%),
              linear-gradient(180deg,rgba(5,8,7,.35),rgba(5,8,7,.1) 40%,rgba(5,8,7,.5))}
-.scanlines{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;
-  background:repeating-linear-gradient(0deg,#fff 0,#fff 1px,transparent 1px,transparent 3px)}
 .hud{position:fixed;left:22px;bottom:20px;z-index:40;font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.16em;color:var(--muted2);
   display:flex;align-items:center;gap:10px;pointer-events:none}
 .hud i{display:block;width:44px;height:1px;background:var(--line)}
@@ -55,7 +52,7 @@ h1,h2,h3{font-family:'Sora',sans-serif;line-height:1.12;letter-spacing:-.02em}
 
 <!-- HEADER -->
 <style>
-header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(5,8,7,.6);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line-soft)}
+header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(5,8,7,.92);border-bottom:1px solid var(--line-soft)}
 #bar{position:absolute;left:0;bottom:-1px;height:2px;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--green),var(--cyan));box-shadow:0 0 12px var(--green2)}
 .header-in{display:flex;align-items:center;gap:28px;height:68px}
 .logo{font-family:'Sora',sans-serif;font-weight:800;font-size:1.35rem;letter-spacing:.04em;display:inline-flex;align-items:center;gap:10px;padding:8px 0}
@@ -100,9 +97,9 @@ nav.main a:hover{color:var(--text);background:rgba(255,255,255,.05)}
 .badge .pulse{width:8px;height:8px;border-radius:50%;background:var(--green2);position:relative}
 .badge .pulse::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid var(--green2);animation:ping 1.8s ease-out infinite}
 @keyframes ping{0%{transform:scale(.5);opacity:1}80%,100%{transform:scale(1.5);opacity:0}}
-.hero h1{font-size:clamp(2.35rem,5.2vw,4rem);font-weight:800;margin:24px 0 20px;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.hero h1{font-size:clamp(2.35rem,5.2vw,4rem);font-weight:800;margin:24px 0 20px;text-shadow:0 2px 14px rgba(0,0,0,.7)}
 .hero h1 .glow{color:var(--green2);text-shadow:0 0 26px rgba(74,222,128,.6),0 0 60px rgba(34,197,94,.35);display:inline-block;animation:glitch 6s infinite}
-@keyframes glitch{0%,92%,100%{transform:none;filter:none}93%{transform:translateX(-3px) skewX(-6deg);filter:drop-shadow(2px 0 rgba(56,189,248,.8))}95%{transform:translateX(3px) skewX(6deg);filter:drop-shadow(-2px 0 rgba(244,63,94,.6))}97%{transform:none}}
+@keyframes glitch{0%,92%,100%{transform:none}93%{transform:translateX(-3px) skewX(-6deg)}95%{transform:translateX(3px) skewX(6deg)}97%{transform:none}}
 .hero .sub{color:var(--muted);font-size:1.12rem;max-width:34rem}
 .hero .sub strong{color:var(--text);font-weight:600}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin:32px 0 42px}
@@ -125,10 +122,12 @@ nav.main a:hover{color:var(--text);background:rgba(255,255,255,.05)}
 .ring3d.r2::after{background:var(--cyan);box-shadow:0 0 18px 4px var(--cyan)}
 @keyframes ringA{from{transform:translateZ(-30px) rotateX(74deg) rotateZ(0)}to{transform:translateZ(-30px) rotateX(74deg) rotateZ(360deg)}}
 @keyframes ringB{from{transform:translateZ(-10px) rotateY(72deg) rotateZ(0)}to{transform:translateZ(-10px) rotateY(72deg) rotateZ(-360deg)}}
-.phone-glow{position:absolute;inset:6% -8% -4%;border-radius:50%;background:radial-gradient(closest-side,rgba(34,197,94,.45),transparent 70%);transform:translateZ(-90px);filter:blur(24px)}
+.phone-glow{position:absolute;inset:6% -8% -4%;border-radius:50%;background:radial-gradient(closest-side,rgba(34,197,94,.45),transparent 70%);transform:translateZ(-90px)}
 .phone{position:relative;width:100%;border-radius:42px;padding:11px;transform:translateZ(0);
   background:linear-gradient(160deg,#1a241d,#0a0f0c 55%);border:1px solid rgba(74,222,128,.4);
-  box-shadow:0 40px 90px rgba(0,0,0,.7),0 0 70px rgba(34,197,94,.25),inset 0 0 0 1px rgba(255,255,255,.04)}
+  box-shadow:0 28px 50px rgba(0,0,0,.6),0 0 36px rgba(34,197,94,.22)}
+.hero-off .ring3d,.hero-off .chip,.hero-off .phone-3d{animation-play-state:paused}
+.mq-off .marquee-track{animation-play-state:paused}
 .screen{border-radius:33px;overflow:hidden;background:#0b1410;display:flex;flex-direction:column;min-height:520px}
 .screen-top{display:flex;align-items:center;gap:11px;padding:16px 16px 13px;background:rgba(255,255,255,.04);border-bottom:1px solid var(--line-soft)}
 .avatar{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--green-soft);border:1px solid var(--line);font-family:'Sora',sans-serif;font-weight:800;color:var(--green2);font-size:.95rem}
@@ -158,7 +157,7 @@ nav.main a:hover{color:var(--text);background:rgba(255,255,255,.05)}
 .screen-bottom .send{width:42px;height:42px;border-radius:50%;background:var(--green);display:grid;place-items:center;flex:none;box-shadow:0 6px 18px rgba(34,197,94,.4)}
 .screen-bottom .send svg{width:18px;height:18px;color:#03130a}
 /* chips flutuando em camadas de profundidade */
-.chip{position:absolute;z-index:3;display:flex;align-items:center;gap:8px;background:rgba(8,16,11,.88);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:13px;padding:9px 13px;font-size:.8rem;font-weight:600;box-shadow:0 22px 40px rgba(0,0,0,.55);white-space:nowrap}
+.chip{position:absolute;z-index:3;display:flex;align-items:center;gap:8px;background:rgba(8,16,11,.95);border:1px solid var(--line);border-radius:13px;padding:9px 13px;font-size:.8rem;font-weight:600;box-shadow:0 22px 40px rgba(0,0,0,.55);white-space:nowrap}
 .chip svg{width:16px;height:16px;color:var(--green2);flex:none}
 .chip small{display:block;font-weight:500;color:var(--muted2);font-size:.7rem;line-height:1.2}
 .chip.c1{top:6%;left:-8%;transform:translateZ(90px);animation:floaty 5.5s ease-in-out infinite}
@@ -248,7 +247,7 @@ nav.main a:hover{color:var(--text);background:rgba(255,255,255,.05)}
 
 <!-- MARQUEE -->
 <style>
-.marquee{border-block:1px solid var(--line-soft);background:rgba(5,8,7,.55);backdrop-filter:blur(6px);overflow:hidden;padding:20px 0;
+.marquee{border-block:1px solid var(--line-soft);background:rgba(5,8,7,.75);overflow:hidden;padding:20px 0;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .marquee-track{display:flex;width:max-content;animation:marquee 30s linear infinite}
 .marquee:hover .marquee-track{animation-play-state:paused}
@@ -269,7 +268,7 @@ nav.main a:hover{color:var(--text);background:rgba(255,255,255,.05)}
 section{padding:104px 0}
 .sec-tag{font-family:'JetBrains Mono',monospace;font-size:.74rem;font-weight:700;letter-spacing:.18em;color:var(--green2)}
 .sec-head{max-width:44rem;margin-bottom:52px}
-.sec-head h2{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:800;margin:14px 0 14px;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.sec-head h2{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:800;margin:14px 0 14px;text-shadow:0 2px 12px rgba(0,0,0,.7)}
 .sec-head p{color:var(--muted);font-size:1.05rem}
 /* inclinação 3D: --rx/--ry/--ty vêm do JS e do :hover */
 [data-tilt]{transform:perspective(900px) translateY(var(--ty,0px)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform .25s ease-out,border-color .3s,box-shadow .3s}
@@ -525,7 +524,7 @@ section{padding:104px 0}
 
 <!-- RODAPÉ -->
 <style>
-footer{border-top:1px solid var(--line-soft);padding:52px 0 40px;background:rgba(5,8,7,.7);backdrop-filter:blur(8px)}
+footer{border-top:1px solid var(--line-soft);padding:52px 0 40px;background:rgba(5,8,7,.88)}
 .foot{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start;justify-content:space-between}
 .foot .brand p{color:var(--muted2);font-size:.9rem;margin-top:8px;max-width:20rem}
 .foot nav{display:flex;flex-wrap:wrap;gap:6px}
@@ -671,13 +670,19 @@ footer{border-top:1px solid var(--line-soft);padding:52px 0 40px;background:rgba
   if (fine && !reduced) {
     document.querySelectorAll('[data-tilt]').forEach(function(el){
       var max = parseFloat(el.getAttribute('data-tilt')) || 8;
+      var busy = false, ex = 0, ey = 0;
       el.addEventListener('pointermove', function(e){
-        var r = el.getBoundingClientRect();
-        var px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-        el.style.setProperty('--ry', ((px - .5) * 2 * max).toFixed(2) + 'deg');
-        el.style.setProperty('--rx', ((.5 - py) * 2 * max).toFixed(2) + 'deg');
-        el.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
-        el.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+        ex = e.clientX; ey = e.clientY;
+        if (busy) return; busy = true;
+        requestAnimationFrame(function(){
+          busy = false;
+          var r = el.getBoundingClientRect();
+          var px = (ex - r.left) / r.width, py = (ey - r.top) / r.height;
+          el.style.setProperty('--ry', ((px - .5) * 2 * max).toFixed(2) + 'deg');
+          el.style.setProperty('--rx', ((.5 - py) * 2 * max).toFixed(2) + 'deg');
+          el.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+          el.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+        });
       });
       el.addEventListener('pointerleave', function(){
         el.style.setProperty('--ry', '0deg'); el.style.setProperty('--rx', '0deg');
@@ -687,26 +692,40 @@ footer{border-top:1px solid var(--line-soft);padding:52px 0 40px;background:rgba
 
   /* ---------- celular do hero segue o mouse ---------- */
   var phone3d = document.getElementById('phone3d');
-  var mx = 0, my = 0;
+  var mx = 0, my = 0, pend = false;
   window.addEventListener('pointermove', function(e){
     mx = (e.clientX / window.innerWidth - .5) * 2;
     my = (e.clientY / window.innerHeight - .5) * 2;
-    if (fine && !reduced && phone3d) {
-      phone3d.style.setProperty('--ry', (mx * 16).toFixed(2) + 'deg');
-      phone3d.style.setProperty('--rx', (-my * 11).toFixed(2) + 'deg');
+    if (fine && !reduced && phone3d && !pend) {
+      pend = true;
+      requestAnimationFrame(function(){
+        pend = false;
+        if (window.scrollY > window.innerHeight) return;
+        phone3d.style.setProperty('--ry', (mx * 16).toFixed(2) + 'deg');
+        phone3d.style.setProperty('--rx', (-my * 11).toFixed(2) + 'deg');
+      });
     }
   }, {passive:true});
 
+  /* pausa animações CSS quando saem da tela */
+  if ('IntersectionObserver' in window) {
+    var heroEl = document.querySelector('.hero'), mqEl = document.querySelector('.marquee');
+    new IntersectionObserver(function(en){ document.body.classList.toggle('hero-off', !en[0].isIntersecting); }).observe(heroEl);
+    new IntersectionObserver(function(en){ document.body.classList.toggle('mq-off', !en[0].isIntersecting); }).observe(mqEl);
+  }
+
   /* ---------- progresso de rolagem ---------- */
   var bar = document.getElementById('bar'), hudp = document.getElementById('hudp');
-  var targetP = 0;
+  var targetP = 0, lastPct = -1, tick = false;
   function lerScroll(){
+    tick = false;
     var h = document.documentElement.scrollHeight - window.innerHeight;
     targetP = h > 0 ? Math.min(Math.max(window.scrollY / h, 0), 1) : 0;
-    bar.style.transform = 'scaleX(' + targetP.toFixed(4) + ')';
-    hudp.textContent = ('00' + Math.round(targetP * 100)).slice(-3) + '%';
+    bar.style.transform = 'scaleX(' + targetP.toFixed(3) + ')';
+    var pct = Math.round(targetP * 100);
+    if (pct !== lastPct) { lastPct = pct; hudp.textContent = ('00' + pct).slice(-3) + '%'; }
   }
-  window.addEventListener('scroll', lerScroll, {passive:true});
+  window.addEventListener('scroll', function(){ if (!tick) { tick = true; requestAnimationFrame(lerScroll); } }, {passive:true});
   lerScroll();
 
   /* ---------- cena 3D (Three.js) ---------- */
@@ -714,11 +733,12 @@ footer{border-top:1px solid var(--line-soft);padding:52px 0 40px;background:rgba
   var canvas = document.getElementById('gl');
   var renderer;
   try {
-    renderer = new THREE.WebGLRenderer({canvas: canvas, antialias: true, alpha: true, powerPreference: 'high-performance'});
+    renderer = new THREE.WebGLRenderer({canvas: canvas, antialias: window.innerWidth >= 760, alpha: true, powerPreference: 'high-performance'});
   } catch (err) { canvas.style.display = 'none'; return; }
   var W = window.innerWidth, H = window.innerHeight;
   var mobile = W < 760;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 1.75));
+  var pr = Math.min(window.devicePixelRatio || 1, mobile ? 1 : 1.25);
+  renderer.setPixelRatio(pr);
   renderer.setSize(W, H, false);
   renderer.setClearColor(0x000000, 0);
 
@@ -749,7 +769,7 @@ footer{border-top:1px solid var(--line-soft);padding:52px 0 40px;background:rgba
     new THREE.MeshBasicMaterial({color:0x22c55e, wireframe:true, transparent:true, opacity:.95}));
   var solid = new THREE.Mesh(new THREE.IcosahedronGeometry(.8, 0),
     new THREE.MeshBasicMaterial({color:0x06200f, transparent:true, opacity:.85}));
-  hub.add(core, solid, inner, glow(0x22c55e, 6, .55));
+  hub.add(core, solid, inner, glow(0x22c55e, 4.2, .5));
 
   /* canais em órbita: WhatsApp (verde), Meta (azul), Google (âmbar) */
   var canais = [
@@ -775,7 +795,7 @@ footer{border-top:1px solid var(--line-soft);padding:52px 0 40px;background:rgba
   });
 
   /* partículas */
-  var NP = mobile ? 700 : 1500;
+  var NP = mobile ? 300 : 700;
   var pp = new Float32Array(NP * 3);
   for (var i = 0; i < NP; i++){
     var r = 6 + Math.random() * 26, th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1);
@@ -789,13 +809,11 @@ footer{border-top:1px solid var(--line-soft);padding:52px 0 40px;background:rgba
   var CELL = 80 / 60;
   var floor = new THREE.GridHelper(80, 60, 0x22c55e, 0x22c55e); floor.position.y = -5.2;
   floor.material.transparent = true; floor.material.opacity = .26; scene.add(floor);
-  var ceil = new THREE.GridHelper(80, 60, 0x38bdf8, 0x38bdf8); ceil.position.y = 9;
-  ceil.material.transparent = true; ceil.material.opacity = .1; scene.add(ceil);
 
   /* estilhaços flutuantes */
   var shardGeos = [new THREE.OctahedronGeometry(.38), new THREE.TetrahedronGeometry(.45), new THREE.BoxGeometry(.5,.5,.5), new THREE.IcosahedronGeometry(.34)];
   var shards = [];
-  for (var s = 0; s < (mobile ? 8 : 16); s++){
+  for (var s = 0; s < (mobile ? 4 : 9); s++){
     var m = new THREE.Mesh(shardGeos[s % 4], new THREE.MeshBasicMaterial({color: s % 3 === 0 ? 0x38bdf8 : 0x4ade80, wireframe:true, transparent:true, opacity:.55}));
     var a = Math.random() * Math.PI * 2, rr = 6 + Math.random() * 8;
     m.position.set(Math.cos(a) * rr, (Math.random() - .5) * 10, Math.sin(a) * rr - 8);
@@ -804,7 +822,7 @@ footer{border-top:1px solid var(--line-soft);padding:52px 0 40px;background:rgba
   }
 
   /* loop */
-  var clock = new THREE.Clock(), sp = 0;
+  var clock = new THREE.Clock(), sp = 0, lastT = 0, slow = 0, fr = 0;
   var hw = new THREE.Vector3(), nw = new THREE.Vector3();
   function layout(){
     var halfW = Math.tan(camera.fov * Math.PI / 360) * camera.position.z * camera.aspect;
@@ -812,6 +830,12 @@ footer{border-top:1px solid var(--line-soft);padding:52px 0 40px;background:rgba
   }
   function frame(){
     var t = clock.getElapsedTime();
+    /* qualidade adaptativa: se o aparelho engasga, baixa a resolução do 3D */
+    var dt = t - lastT; lastT = t; fr++;
+    if (fr > 45 && !reduced) {
+      if (dt > .028) slow++; else if (slow > 0) slow--;
+      if (slow > 25 && pr > .55) { pr = Math.max(.55, pr - .2); renderer.setPixelRatio(pr); renderer.setSize(W, H, false); slow = 0; }
+    }
     sp += (targetP - sp) * .06;
 
     var halfW = layout();
@@ -842,7 +866,7 @@ footer{border-top:1px solid var(--line-soft);padding:52px 0 40px;background:rgba
     }
 
     points.rotation.y = t * .012 + sp * .9; points.rotation.x = sp * .25;
-    floor.position.z = (t * 1.1) % CELL; ceil.position.z = (t * 1.1) % CELL;
+    floor.position.z = (t * 1.1) % CELL;
     shards.forEach(function(sh){
       sh.rotation.x += sh.userData.rx * .01; sh.rotation.y += sh.userData.ry * .01;
       sh.position.y = sh.userData.y0 + Math.sin(t * .6 + sh.userData.ph) * .5;
